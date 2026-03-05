@@ -17,12 +17,12 @@ Documentation & QA: GitHub Issues, Technical Troubleshooting Logs
 1. Active Directory Infrastructure
 Promoted a Windows Server 2022 instance to a Domain Controller.
 
-Designed a functional Organizational Unit (OU) hierarchy to separate Administrative accounts from standard Employee accounts (Tony.Tester, Jane.Doe).
+Designed a functional Organizational Unit (OU) hierarchy to separate Administrative accounts from standard Employee accounts.
 
 Configured DNS to ensure seamless communication between the DC and Client workstations.
 
 2. Automated Resource Allocation (Drive Mapping)
-Established a centralized File Services repository (CompanyData) with granular NTFS permissions.
+Established a centralized File Services repository (BestCompany) with granular NTFS permissions.
 
 Implemented Group Policy Preferences (GPP) to automate the mapping of a persistent Z: Drive for all users in the 'Employees' OU.
 
