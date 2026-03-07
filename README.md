@@ -1,6 +1,6 @@
 Full-Stack Windows Enterprise & Network Infrastructure Lab
-📌 Overview
-This repository documents the ground-up build of a virtualized Enterprise network. The project covers the entire lifecycle: Virtual Hardware Provisioning, Network Layer Configuration, Identity Management, Security Hardening, and Disaster Recovery.
+
+📌 Overview This repository documents the ground-up build of a virtualized Enterprise network. The project covers the entire lifecycle: Virtual Hardware Provisioning, Network Layer Configuration, Identity Management, Security Hardening, and Disaster Recovery.
 
 🛠️ Phase 1: Virtual Environment & Network Layer
 Before installing services, the foundational networking was established to ensure communication between nodes.
