@@ -1,54 +1,59 @@
-Windows Server 2022: Active Directory & Enterprise Lab
-An end-to-end deployment of a Windows Server 2022 environment, focusing on Identity and Access Management (IAM), Group Policy Objects (GPOs), and Network Resource Automation.
+Full-Stack Windows Enterprise & Network Infrastructure Lab
+📌 Overview
+This repository documents the ground-up build of a virtualized Enterprise network. The project covers the entire lifecycle: Virtual Hardware Provisioning, Network Layer Configuration, Identity Management, Security Hardening, and Disaster Recovery.
 
-🎯 Project Objective
-The goal of this lab was to simulate a corporate environment by building a Domain Controller, managing user lifecycles, and automating network resource allocation to ensure 100% technical compliance for a distributed workforce.
+🛠️ Phase 1: Virtual Environment & Network Layer
+Before installing services, the foundational networking was established to ensure communication between nodes.
 
-🛠️ Technical Stack
-Operating Systems: Windows Server 2022 (Domain Controller), Windows 11 Pro (Workstation)
+Host Environment: VMware / VirtualBox using a "Host-Only" or "Internal" virtual switch to isolate the lab from the public internet.
 
-Services: Active Directory Domain Services (AD DS), DNS, DHCP, Group Policy (GPMC)
+Static IP Addressing: * DC-01 (Server): Assigned 192.168.1.1 | Subnet 255.255.255.0 | DNS 127.0.0.1.
 
-Virtualization: Oracle VirtualBox / VMware
+WIN11-CL01 (Client): Assigned 192.168.1.10 | Gateway 192.168.1.1 | DNS 192.168.1.1.
 
-Documentation & QA: GitHub Issues, Technical Troubleshooting Logs
+Firewall Hardening: Identified and resolved "Request Timed Out" errors by enabling ICMPv4-In rules in Windows Defender Firewall to allow diagnostic Pings between nodes.
 
-🚀 Lab Milestones
-1. Active Directory Infrastructure
-Promoted a Windows Server 2022 instance to a Domain Controller.
+🏗️ Phase 2: Active Directory Domain Services (AD DS)
+Forest Deployment: Promoted DC-01 to a Domain Controller for the YourDomain.local root forest.
 
-Designed a functional Organizational Unit (OU) hierarchy to separate Administrative accounts from standard Employee accounts.
+DNS Configuration: Established Forward Lookup Zones to allow the Windows 11 Client to join the domain via its hostname.
 
-Configured DNS to ensure seamless communication between the DC and Client workstations.
+Domain Join: Successfully joined the Windows 11 workstation to the domain, moving it from a "Workgroup" to a managed enterprise asset.
 
-2. Automated Resource Allocation (Drive Mapping)
-Established a centralized File Services repository (BestCompany) with granular NTFS permissions.
+👥 Phase 3: Identity & File Server Architecture
+OU Design: Created the "Employees" Organizational Unit (OU). This architectural choice allows for granular policy application, separating "Regular Staff" from "Domain Admins."
 
-Implemented Group Policy Preferences (GPP) to automate the mapping of a persistent Z: Drive for all users in the 'Employees' OU.
+User Provisioning: Created Tony and Jane with standardized naming conventions.
 
-Verified successful propagation across multiple user profiles to ensure data accessibility and parity.
+File Server Setup: * Created C:\CompanyFiles on the Server.
 
-3. Security & Policy Enforcement
-Deployed a mandatory Legal Login Banner via GPO to ensure regulatory compliance across all domain-joined machines.
+Configured SMB Sharing and NTFS Permissions (Security tab) to allow the "Domain Users" group Read/Write access.
 
-Utilized gpupdate /force and gpresult for QA verification of policy application.
+🔐 Phase 4: Group Policy Objects (GPO) & Security
+Applied the Principle of Least Privilege (PoLP) to secure the environment.
 
-🔍 Quality Assurance & Troubleshooting
-During the deployment, several technical hurdles were identified and resolved:
+Automated Drive Mapping: Created a GPO linked to the Employees OU to map the Z: Drive automatically using the UNC path \\DC-01\CompanyFiles.
 
-Issue: Host-to-VM keyboard hooking prevented standard screen captures.
+Endpoint Hardening: * Disabled Command Prompt: Prevented users from running scripts or network discovery commands.
 
-Resolution: Utilized a delayed-trigger capture strategy to document the internal VM state.
+Disabled Registry Editor: Prevented unauthorized changes to the Windows OS kernel and software settings.
 
-Issue: GPO Sync Latency.
+GPUpdate Verification: Forced policy updates using gpupdate /force on the client to confirm immediate enforcement.
 
-Resolution: Performed root-cause analysis on DNS resolution and forced policy updates to verify real-time replication.
+💾 Phase 5: Disaster Recovery (DR)
+Windows Server Backup: Installed the feature via Server Manager.
 
-📈 Skills Demonstrated
-System Administration: Active Directory management and GPO orchestration.
+Redundant Backup Repository: Created a secondary "Landing Zone" folder and configured a Network-Based Backup to simulate off-site storage.
 
-Network Engineering: Troubleshooting Layer 3 connectivity (ICMP/Ping) and DNS resolution.
+Restoration Drill: * Simulated Data Loss: Deleted critical files from the Company Files share.
 
-Compliance: Implementing "Least Privilege" through NTFS and Sharing permissions.
+Recovery: Successfully used the Windows Recovery Wizard to restore files to their original location, verifying a 100% data success rate.
 
-QA Documentation: Tracking bugs and resolutions within a professional version-control environment.
+📈 Technical Skills Demonstrated
+
+Category                  Skills
+Networking                "IPv4 Subnetting, DNS Resolution, ICMP/Firewall Management"
+Administration            "Active Directory (AD DS), OU Hierarchy, User/Group Management"
+Security                  "Group Policy (GPO), Principle of Least Privilege (PoLP), NTFS Permissions"
+Storage                   "SMB Shares, UNC Paths, Data Redundancy, Recovery Procedures"
+
