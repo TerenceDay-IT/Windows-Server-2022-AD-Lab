@@ -40,6 +40,16 @@ Disabled Registry Editor: Prevented unauthorized changes to the Windows OS kerne
 
 GPUpdate Verification: Forced policy updates using gpupdate /force on the client to confirm immediate enforcement.
 
+Legal Acknowledgment Banner: Implemented a Logon Message GPO using Interactive logon: Message text for users attempting to log on.
+
+The Goal: To ensure every user acknowledges the company’s "Acceptable Use Policy" before gaining access to the desktop.
+
+The Result: A full-screen security warning appears on the Windows 11 client before the password prompt.
+
+The "Troubleshooting" Note for the Login Warning
+
+Note on Replication: After configuring the Logon Banner GPO, I noticed it didn't appear immediately. I performed a gpupdate /force and a full restart of the Windows 11 client. This is because "Interactive Logon" policies are processed during the boot-up/login phase, not while a user is already active.
+
 💾 Phase 5: Disaster Recovery (DR)
 Windows Server Backup: Installed the feature via Server Manager.
 
